@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import StudentCard from "./components/StudentCard";
+import StudentForm from "./components/StudentForm";
 
 function App() {
   const [name, setName] = useState("");
@@ -55,41 +56,24 @@ function App() {
     students.length === 0
       ? 0
       : (
-          students.reduce((sum, student) => sum + student.grade, 0) /
-          students.length
-        ).toFixed(1);
+        students.reduce((sum, student) => sum + student.grade, 0) /
+        students.length
+      ).toFixed(1);
 
   return (
     <div className="container">
       <h1>Student Grade Manager</h1>
 
-      <form onSubmit={addStudent}>
-        <input
-          type="text"
-          placeholder="Student Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-
-        <select value={course} onChange={(e) => setCourse(e.target.value)}>
-          <option>React</option>
-          <option>JavaScript</option>
-          <option>HTML/CSS</option>
-        </select>
-
-        <input
-          type="number"
-          placeholder="Grade"
-          value={grade}
-          onChange={(e) => setGrade(e.target.value)}
-        />
-
-        <button className="add-btn" type="submit">
-          Add Student
-        </button>
-
-        {error && <p className="error">{error}</p>}
-      </form>
+      <StudentForm
+        name={name}
+        setName={setName}
+        course={course}
+        setCourse={setCourse}
+        grade={grade}
+        setGrade={setGrade}
+        addStudent={addStudent}
+        error={error}
+      />
 
       <div className="info">
         <p>Total students: {students.length}</p>
